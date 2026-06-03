@@ -25,6 +25,7 @@ public class WordGenerator {
         }
 
         int length = input.nextInt();
+        int combos = (int) Math.pow(26, length);
 
         File file = new File("words_alpha.txt");
         FileLoader fileLoader = new FileLoader(file, length);
@@ -32,7 +33,7 @@ public class WordGenerator {
         LetterComboGenerator generator = new LetterComboGenerator(length, fileLoader.returnContents());
         generator.generateLetterCombos(new char[length], 0);
 
-        System.out.println("There are " + generator.returnLetterCombos().size() + " words in words_alpha.txt");
+        System.out.println("There are " + generator.returnLetterCombos().size() + " words in words_alpha.txt out of " + combos + " combos.");
 
     }
 
